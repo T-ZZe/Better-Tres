@@ -1,0 +1,23 @@
+name: BetterTree
+version: 1.12
+main: fr.arbres.BetterTreePlugin
+api-version: "1.21"
+commands:
+  arbres:
+    description: Better Tree - arbres stylés, rochers, champignons, ruines (admin)
+    aliases: [bettertree, bt]
+    usage: /arbres convert [rayon] | /arbres reload | /arbres pack
+    permission: arbres.admin
+    permission-message: "§cCette commande est réservée aux opérateurs."
+  locates:
+    description: Trouve le biome rare le plus proche (canyon, terrasses, volcan)
+    aliases: [locate-biome]
+    usage: /locates <canyon|terrasses|volcan>
+    permission: arbres.locate
+permissions:
+  arbres.locate:
+    description: Utiliser /locates
+    default: true
+  arbres.admin:
+    description: Utiliser /arbres
+    default: op
