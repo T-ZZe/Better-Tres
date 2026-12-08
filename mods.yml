@@ -1,0 +1,45 @@
+# ============================================================================
+#  NightGuard - liste des mods connus
+#
+#  Détection par les canaux de plugin que le client enregistre (channels) et/ou par la
+#  marque du client (brands). Seuls les mods qui communiquent avec le serveur sont visibles :
+#  Freecam, ESP et la plupart des Xray en mod client n'utilisent AUCUN canal et ne peuvent
+#  pas être détectés ainsi. Un client modifié peut aussi falsifier ces informations.
+#
+#  forbidden: true  -> interdit (kick à la connexion si mod-detection.kick-on-detect)
+#  forbidden: false -> toléré
+#  Vous pouvez aussi changer ce statut en jeu avec /ng mods (cliquez sur le mod).
+#
+#  channels : sans « : » = espace de noms (xaerominimap = xaerominimap:main, ...)
+#             avec « : » = canal exact
+#  brands   : texte recherché dans la marque du client (sans tenir compte de la casse)
+#  Les opérateurs (OP) sont exemptés si mod-detection.exempt-ops: true.
+#  Les noms de canaux ci-dessous sont à vérifier/ajuster selon les versions des mods.
+# ============================================================================
+mods:
+  xaero-minimap:
+    name: "Xaero's Minimap"
+    category: minimap
+    channels: ["xaerominimap"]
+    forbidden: true
+  xaero-worldmap:
+    name: "Xaero's World Map"
+    category: minimap
+    channels: ["xaeroworldmap"]
+    forbidden: true
+  voxelmap:
+    name: "VoxelMap"
+    category: minimap
+    channels: ["voxelmap", "worldinfo"]
+    forbidden: true
+  journeymap:
+    name: "JourneyMap"
+    category: minimap
+    channels: ["journeymap"]
+    forbidden: true
+  cheat-clients:
+    name: "Clients de triche connus"
+    category: client
+    # Beaucoup de clients de triche falsifient leur marque : ceci n'attrape que les moins discrets.
+    brands: ["wurst", "meteor", "impact", "aristois", "liquidbounce", "salhack", "rusherhack"]
+    forbidden: true

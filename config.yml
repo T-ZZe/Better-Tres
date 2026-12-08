@@ -1,0 +1,95 @@
+# ============================================================================
+#  NightGuard AntiCheat - configuration principale
+#  Les valeurs invalides sont remplacées par leur valeur par défaut au démarrage
+#  (un avertissement est affiché dans la console). /ng reload recharge ce fichier.
+# ============================================================================
+
+general:
+  language: fr            # fr | en
+  debug: false
+  notifications: true     # notifications système au staff (ex. : Anti-Xray désactivé)
+  log-to-console: true    # journaliser les détections MEDIUM+ dans la console
+
+# Checks actifs. Les modules Freecam, Combat, FastBreak, ESP, Radar et ModDetection
+# arriveront dans les versions suivantes (voir CHANGELOG.md / README.md).
+checks:
+  fly: true
+  speed: true
+  mod-detection: true     # détection de mods interdits (voir mods.yml et les limites dans le README)
+  xray-protection: true   # vérifie la configuration Anti-Xray native de Paper
+
+punishments:
+  alerts: true
+  automatic-kick: true
+  automatic-ban: false    # un ban n'est possible qu'après un kick et de nombreuses détections cumulées
+  # MODE TEST : aucune sanction n'est appliquée ; l'alerte indique la sanction qui AURAIT été appliquée.
+  # Laissez-le activé le temps de vérifier l'absence de faux positifs sur votre serveur.
+  test-mode: true
+  # MODE ALERTE SEULE : jamais de sanction automatique, seulement des alertes au staff.
+  alert-only: false
+  # Commande console exécutée pour un ban automatique ({player} est remplacé).
+  ban-command: "ban {player} NightGuard : comportement anormal répété"
+
+alerts:
+  min-severity: MEDIUM    # LOW | MEDIUM | HIGH : gravité minimale pour alerter le staff
+
+violations:
+  warning-threshold: 5    # VL >= : gravité MEDIUM (alerte staff)
+  kick-threshold: 15      # VL >= : gravité HIGH (kick automatique si activé)
+  ban-threshold: 50       # points cumulés nécessaires pour un ban (non remis à zéro par un kick)
+  min-flags-for-ban: 20   # nombre minimal de détections avant tout ban
+  kick-reset-ratio: 0.5   # après un kick, VL ramené à kick-threshold * ratio
+  decay-enabled: true
+  decay-per-minute: 0.5   # VL retirés par minute
+  stale-after-minutes: 10 # purge mémoire des joueurs inactifs
+
+movement:
+  min-tps: 17.0           # sous ce TPS, les checks de mouvement sont suspendus
+  grace-ms:               # périodes de tolérance après un événement légitime
+    velocity: 1500        # knockback, dégâts, pistons poussant le joueur, explosions
+    teleport: 1500        # téléportation, changement de monde, respawn, sortie de véhicule
+    elytra: 2500
+    riptide: 3000
+    bounce: 3000          # blocs de slime / lits
+    flight-end: 2000      # fin de vol créatif, changement de mode de jeu
+  fly:
+    buffer-threshold: 3   # anomalies consécutives avant de déclarer une détection
+    vl-per-flag: 1.0
+    vertical-tolerance: 0.03
+  speed:
+    buffer-threshold: 3
+    vl-per-flag: 1.0
+    max-horizontal: 0.42  # blocs/tick max (saut en sprint inclus) pour une vitesse de marche de 0.2
+
+mod-detection:
+  kick-on-detect: true    # kick à la connexion si un mod interdit est détecté (respecte test-mode / alert-only)
+  exempt-ops: true        # les opérateurs (OP) et nightguard.bypass peuvent utiliser ces mods
+  first-check-delay-ticks: 40
+
+xray:
+  check-on-startup: true
+  notify-staff-on-join: true
+  # Mondes ignorés par la vérification (ex. : lobby, FFA, End). Noms exacts, sans tenir compte de la casse.
+  ignored-worlds: []
+  # ignored-worlds: [hub, ffa, worldffa, Event, world_the_end]
+  # Blocs qui devraient figurer dans anti-xray.hidden-blocks (engine-mode 2 ou 3).
+  expected-hidden-blocks:
+    - diamond_ore
+    - deepslate_diamond_ore
+    - ancient_debris
+    - gold_ore
+    - deepslate_gold_ore
+    - iron_ore
+    - deepslate_iron_ore
+    - emerald_ore
+    - deepslate_emerald_ore
+    - redstone_ore
+    - deepslate_redstone_ore
+    - lapis_ore
+    - deepslate_lapis_ore
+    - copper_ore
+    - deepslate_copper_ore
+
+storage:
+  type: sqlite            # seul SQLite est disponible dans cette version
+  max-history-per-player: 1000

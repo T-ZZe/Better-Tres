@@ -1,0 +1,39 @@
+name: NightGuard
+version: '${version}'
+main: fr.nightguard.NightGuard
+api-version: '1.21'
+description: Anti-cheat modulaire pour Paper - NightGuard AntiCheat
+authors: [NightGuard]
+website: https://github.com/CHANGE-ME/NightGuard
+load: POSTWORLD
+
+commands:
+  ng:
+    description: Commande principale de NightGuard
+    usage: /ng help
+    aliases: [nightguard]
+
+permissions:
+  nightguard.admin:
+    description: Accès à toutes les commandes d'administration
+    default: op
+    children:
+      nightguard.alerts: true
+      nightguard.debug: true
+      nightguard.reload: true
+      nightguard.violations: true
+  nightguard.alerts:
+    description: Recevoir les alertes et notifications NightGuard
+    default: false
+  nightguard.bypass:
+    description: Exemption totale des checks NightGuard
+    default: false
+  nightguard.debug:
+    description: Utiliser /ng debug
+    default: false
+  nightguard.reload:
+    description: Utiliser /ng reload
+    default: false
+  nightguard.violations:
+    description: Consulter et réinitialiser les violations
+    default: false

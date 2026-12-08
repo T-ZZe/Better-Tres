@@ -1,0 +1,101 @@
+# English translations (MiniMessage format). {placeholders} are replaced by the plugin.
+alert:
+  format:
+    - "<dark_gray>[<aqua>NightGuard</aqua>]</dark_gray> <gray>Player:</gray> <white>{player}</white>"
+    - "<dark_gray>[</dark_gray><gold>Check</gold><dark_gray>]</dark_gray> <white>{check}</white> <dark_gray>-</dark_gray> <gray>{reason}</gray>"
+    - "<dark_gray>[</dark_gray><gold>Violations</gold><dark_gray>]</dark_gray> <white>{vl}</white> <dark_gray>({severity})</dark_gray>"
+    - "<dark_gray>[</dark_gray><gold>Ping</gold><dark_gray>]</dark_gray> <white>{ping} ms</white>"
+    - "<dark_gray>[</dark_gray><gold>Action</gold><dark_gray>]</dark_gray> <white>{action}</white>"
+console:
+  flag: "{player} - {check} - VL {vl} ({severity}) - {reason} - ping {ping} ms - {action}"
+kick:
+  message: "<red>You were kicked by NightGuard.</red><newline><gray>Abnormal behaviour detected ({check}).</gray>"
+action:
+  none: "No sanction"
+  kick: "Player kicked"
+  ban: "Player banned"
+  test-kick: "None (test mode: a kick would have been applied)"
+  test-ban: "None (test mode: a ban would have been applied)"
+xray:
+  warning: "<dark_gray>[<aqua>NightGuard</aqua>]</dark_gray> <yellow>Paper Anti-Xray missing or incomplete in {count} world(s): <white>{worlds}</white>. Details: /ng checks. See docs/ANTIXRAY.md. To ignore a world: xray.ignored-worlds.</yellow>"
+  disabled: "<dark_gray>[<aqua>NightGuard</aqua>]</dark_gray> <yellow>Paper Anti-Xray is disabled in world <white>{world}</white>. See docs/ANTIXRAY.md.</yellow>"
+  incomplete: "<dark_gray>[<aqua>NightGuard</aqua>]</dark_gray> <yellow>Anti-Xray (mode {mode}) is enabled in <white>{world}</white> but these blocks are not hidden: <white>{missing}</white></yellow>"
+  status-disabled: "  <red>✘</red> <gray>Paper Anti-Xray:</gray> <white>{world}</white> <red>disabled</red>"
+  status-ok: "  <green>✔</green> <gray>Paper Anti-Xray:</gray> <white>{world}</white> <green>enabled (mode {mode})</green>"
+  status-incomplete: "  <yellow>!</yellow> <gray>Paper Anti-Xray:</gray> <white>{world}</white> <yellow>mode {mode}, blocks not hidden: {missing}</yellow>"
+command:
+  unknown: "<red>Unknown subcommand. Use /ng help.</red>"
+  no-permission: "<red>You do not have permission.</red>"
+  error: "<red>An error occurred, check the console.</red>"
+  players-only: "<red>This command is for players only.</red>"
+  usage: "<red>Usage: {usage}</red>"
+  player-not-found: "<red>Player not found: {player}</red>"
+  reloaded: "<green>Configuration reloaded.</green> <gray>({problems} warning(s))</gray>"
+  reload-problem: "<yellow>  - {problem}</yellow>"
+  reset: "<green>Violations of {player} have been reset.</green>"
+help:
+  lines:
+    - "<aqua><bold>NightGuard</bold></aqua> <gray>v{version}</gray>"
+    - "<gray>/ng reload</gray> <dark_gray>-</dark_gray> <white>reload the configuration</white>"
+    - "<gray>/ng alerts</gray> <dark_gray>-</dark_gray> <white>toggle your alerts</white>"
+    - "<gray>/ng notifications</gray> <dark_gray>-</dark_gray> <white>toggle your system notifications</white>"
+    - "<gray>/ng info \\<player></gray> <dark_gray>-</dark_gray> <white>player information</white>"
+    - "<gray>/ng violations \\<player></gray> <dark_gray>-</dark_gray> <white>current violations</white>"
+    - "<gray>/ng history \\<player></gray> <dark_gray>-</dark_gray> <white>detection history</white>"
+    - "<gray>/ng reset \\<player></gray> <dark_gray>-</dark_gray> <white>reset violations and history</white>"
+    - "<gray>/ng debug \\<player></gray> <dark_gray>-</dark_gray> <white>show movement metrics</white>"
+    - "<gray>/ng bypass \\<player></gray> <dark_gray>-</dark_gray> <white>temporary exemption</white>"
+    - "<gray>/ng checks</gray> <dark_gray>-</dark_gray> <white>checks and Anti-Xray status</white>"
+    - "<gray>/ng stats</gray> <dark_gray>-</dark_gray> <white>session statistics</white>"
+    - "<gray>/ng mods</gray> <dark_gray>-</dark_gray> <white>forbidden/allowed mods (clickable)</white>"
+alerts:
+  enabled: "<green>NightGuard alerts enabled.</green>"
+  disabled: "<yellow>NightGuard alerts disabled.</yellow>"
+notifications:
+  enabled: "<green>NightGuard notifications enabled.</green>"
+  disabled: "<yellow>NightGuard notifications disabled.</yellow>"
+checks:
+  header: "<aqua>NightGuard checks:</aqua>"
+  line-on: "  <green>✔</green> <white>{check}</white>"
+  line-off: "  <red>✘</red> <gray>{check}</gray>"
+  mode-test: "<yellow>TEST mode active: no sanction is applied.</yellow>"
+  mode-alert: "<yellow>ALERT-ONLY mode active: no automatic sanction.</yellow>"
+  mode-enforce: "<green>Automatic sanctions are active.</green>"
+stats:
+  lines:
+    - "<aqua>NightGuard statistics (since startup)</aqua>"
+    - "<gray>Detections:</gray> <white>{flags}</white> <gray>| Kicks:</gray> <white>{kicks}</white> <gray>| Bans:</gray> <white>{bans}</white>"
+    - "<gray>Tracked players (violations):</gray> <white>{tracked}</white> <gray>| (movement):</gray> <white>{movement}</white>"
+    - "<gray>TPS:</gray> <white>{tps}</white>"
+info:
+  lines:
+    - "<aqua>Player {player}</aqua>"
+    - "<gray>Ping:</gray> <white>{ping} ms</white> <gray>| Mode:</gray> <white>{gamemode}</white>"
+    - "<gray>Exempt:</gray> <white>{bypass}</white> <gray>| Total VL:</gray> <white>{total}</white>"
+violations:
+  none: "<green>{player} has no active violations.</green>"
+  header: "<aqua>Violations of {player}:</aqua>"
+  line: "  <gray>{check}:</gray> <white>{vl}</white>"
+debug:
+  enabled: "<green>Movement debug enabled for {player} (action bar).</green>"
+  disabled: "<yellow>Movement debug disabled.</yellow>"
+bypass:
+  enabled: "<green>{player} is now exempt from checks.</green>"
+  disabled: "<yellow>{player} is no longer exempt.</yellow>"
+history:
+  none: "<green>No history for {player}.</green>"
+  header: "<aqua>History of {player} (last {count} detections):</aqua>"
+  line: "  <dark_gray>{time}</dark_gray> <white>{check}</white> <gray>VL {vl} ({severity}) - {reason}</gray>"
+mods:
+  kick: "<red>You were kicked by NightGuard.</red><newline><gray>Forbidden mod detected: {mods}.</gray><newline><gray>Remove it and reconnect.</gray>"
+  header: "<aqua><bold>Monitored mods</bold></aqua> <gray>(click a mod to change its status)</gray>"
+  forbidden-title: "<red>Forbidden:</red>"
+  allowed-title: "<green>Allowed:</green>"
+  forbidden-line: "  <red>✘</red> <white>{name}</white> <dark_gray>[{category}]</dark_gray> <gray>- click to allow</gray>"
+  allowed-line: "  <green>✔</green> <white>{name}</white> <dark_gray>[{category}]</dark_gray> <gray>- click to forbid</gray>"
+  hover-allow: "<green>Click: allow {name}</green>"
+  hover-forbid: "<red>Click: forbid {name}</red>"
+  now-allowed: "<green>{name} is now allowed.</green>"
+  now-forbidden: "<red>{name} is now forbidden.</red>"
+  unknown: "<red>Unknown mod: {id}. See mods.yml.</red>"
+  footer: "<dark_gray>Limit: Freecam, ESP and client-side Xray cannot be detected by the server. Ops are exempt.</dark_gray>"
